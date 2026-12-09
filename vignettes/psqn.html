@@ -664,7 +664,7 @@ img {
 <h3>C++ Implementation</h3>
 <p>We provide a C++ implementation with the package as an example of how to use this package. The location of the implementation can be found by calling <code>system.file(&quot;mlogit-ex.cpp&quot;, package = &quot;psqn&quot;)</code>. The most important part of the implementation is the problem specific <code>m_logit_func</code> class, the <code>get_mlogit_optimizer</code> function, and the <code>optim_mlogit</code> function which are needed to perform the optimization. The content of the file is:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode cpp"><code class="sourceCode cpp"><a class="sourceLine" id="cb7-1" title="1"><span class="co">// we will use OpenMP to perform the computation in parallel</span></a>
-<a class="sourceLine" id="cb7-2" title="2"><span class="co">// [[Rcpp::plugins(openmp, cpp11)]]</span></a>
+<a class="sourceLine" id="cb7-2" title="2"><span class="co">// [[Rcpp::plugins(openmp)]]</span></a>
 <a class="sourceLine" id="cb7-3" title="3"></a>
 <a class="sourceLine" id="cb7-4" title="4"><span class="co">// we want to use the preconditioner with the Cholesky factorizations in the</span></a>
 <a class="sourceLine" id="cb7-5" title="5"><span class="co">// the diagonal. This requires that we link with BLAS and LAPACK. This is</span></a>
@@ -1684,7 +1684,7 @@ f(\vec x) &amp;= (\vec x_{\mathcal G} - \vec\mu_{\mathcal G})^\top
 <div class="sourceCode" id="cb27"><pre class="sourceCode cpp"><code class="sourceCode cpp"><a class="sourceLine" id="cb27-1" title="1"><span class="co">// see `mlogit-ex.cpp` for an example with more comments</span></a>
 <a class="sourceLine" id="cb27-2" title="2"></a>
 <a class="sourceLine" id="cb27-3" title="3"><span class="co">// we will use OpenMP to perform the computation in parallel</span></a>
-<a class="sourceLine" id="cb27-4" title="4"><span class="co">// [[Rcpp::plugins(openmp, cpp11)]]</span></a>
+<a class="sourceLine" id="cb27-4" title="4"><span class="co">// [[Rcpp::plugins(openmp)]]</span></a>
 <a class="sourceLine" id="cb27-5" title="5"></a>
 <a class="sourceLine" id="cb27-6" title="6"><span class="co">// we use RcppArmadillo to simplify the code</span></a>
 <a class="sourceLine" id="cb27-7" title="7"><span class="co">// [[Rcpp::depends(RcppArmadillo)]]</span></a>
@@ -1964,7 +1964,7 @@ f(\vec x) &amp;= \sum_{i = 1}^n
 <div class="sourceCode" id="cb30"><pre class="sourceCode cpp"><code class="sourceCode cpp"><a class="sourceLine" id="cb30-1" title="1"><span class="co">// see `mlogit-ex.cpp` for an example with more comments</span></a>
 <a class="sourceLine" id="cb30-2" title="2"></a>
 <a class="sourceLine" id="cb30-3" title="3"><span class="co">// we will use OpenMP to perform the computation in parallel</span></a>
-<a class="sourceLine" id="cb30-4" title="4"><span class="co">// [[Rcpp::plugins(openmp, cpp11)]]</span></a>
+<a class="sourceLine" id="cb30-4" title="4"><span class="co">// [[Rcpp::plugins(openmp)]]</span></a>
 <a class="sourceLine" id="cb30-5" title="5"></a>
 <a class="sourceLine" id="cb30-6" title="6"><span class="co">// we change the unsigned integer type that is used by the package by defining</span></a>
 <a class="sourceLine" id="cb30-7" title="7"><span class="co">// the PSQN_SIZE_T macro variable</span></a>
