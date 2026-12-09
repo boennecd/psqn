@@ -1,5 +1,6 @@
 # Run in a fresh R process for each build. Set R_LIBS to that installation
-# and OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and VECLIB_MAXIMUM_THREADS to 1.
+# and OMP_DYNAMIC=FALSE for a fixed OpenMP team size. Set
+# OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and VECLIB_MAXIMUM_THREADS to 1.
 # Rscript --vanilla benchmark/polynomial.R 10 50 1 7 results.rds
 # Arguments: global dimension, clusters, optimizer threads, repeats, output.
 args <- commandArgs(trailingOnly = TRUE)
