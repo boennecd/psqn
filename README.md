@@ -1,10 +1,9 @@
 psqn: Partially Separable Quasi-Newton
 ======================================
 
-[![R-CMD-check](https://github.com/boennecd/psqn/workflows/R-CMD-check/badge.svg)](https://github.com/boennecd/psqn/actions)
-[![](https://www.r-pkg.org/badges/version/psqn)](https://CRAN.R-project.org/package=psqn)
-[![CRAN RStudio mirror
-downloads](http://cranlogs.r-pkg.org/badges/psqn)](https://CRAN.R-project.org/package=psqn)
+[![R-CMD-check](https://github.com/boennecd/psqn/actions/workflows/R-CMD-check.yaml/badge.svg?branch=master)](https://github.com/boennecd/psqn/actions/workflows/R-CMD-check.yaml?query=branch%3Amaster)
+[![CRAN version](https://www.r-pkg.org/badges/version/psqn)](https://CRAN.R-project.org/package=psqn)
+[![Monthly CRAN downloads](https://cranlogs.r-pkg.org/badges/psqn)](https://www.r-pkg.org/pkg/psqn)
 
 This package provides methods to optimize partially separable functions using 
 quasi-Newton methods. The package can be installed from Github by calling:
