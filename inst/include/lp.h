@@ -177,24 +177,30 @@ inline void mat_vec_dot_excl_first
    Then we handle the C_21 and C_21^T parts first and then the last block
    */
 
-  X += (n1 * (n1 + 1)) / 2; // never needed
-  {
-    double const * X_block{X};
-    for(psqn_uint j = 0; j < n2; ++j, X_block += j)
-      for(psqn_uint i = 0; i < n1; ++i, ++X_block){
-        r1[i] += *X_block * x2[j];
-        r2[j] += *X_block * x1[i];
-      }
-  }
-  {
-    double const * X_block{X + n1};
-    for(psqn_uint j = 0; j < n2; ++j, X_block += n1){
-      for(psqn_uint i = 0; i < j; ++i, ++X_block){
-        r2[i] += *X_block * x2[j];
-        r2[j] += *X_block * x2[i];
-      }
-      r2[j] += *X_block++ * x2[j];
+  X += (n1 * (n1 + 1)) / 2;
+  double const *col = X;
+  for(psqn_uint j = 0; j < n2; ++j){
+    double sum = r2[j];
+    for(psqn_uint i = 0; i < n1; ++i){
+      r1[i] += col[i] * x2[j];
+      sum += col[i] * x1[i];
     }
+    r2[j] = sum;
+    col += n1 + j + 1;
+  }
+
+  col = X;
+  for(psqn_uint j = 0; j < n2; ++j){
+    col += n1;
+    // Entries before the diagonal update distinct rows. Keep this row's
+    // running sum in a scalar throughout the column.
+    double sum = r2[j];
+    for(psqn_uint i = 0; i < j; ++i){
+      r2[i] += col[i] * x2[j];
+      sum += col[i] * x2[i];
+    }
+    r2[j] = sum + col[j] * x2[j];
+    col += j + 1;
   }
 }
 
