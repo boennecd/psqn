@@ -1,3 +1,8 @@
+Unreleased changes
+ * The conjugate gradient solver computes Hessian-vector products faster
+   for models with global and private parameters. Rebuild packages that
+   use the psqn C++ headers to get this change.
+
 Changes in version 0.3.2
  * Do not use sourceCpp in tests where the files include
    [[Rcpp::plugins(openmp)]] when OpenMP is not supported.
