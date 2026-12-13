@@ -90,7 +90,7 @@ for (i in seq_len(length.out = nrow(x = shapes))) {
 summary_table$speedup <- summary_table$base_ms / summary_table$candidate_ms
 print(x = summary_table, digits = 4, row.names = FALSE)
 message("Speedup above 1 means faster. All fits converged within 1e-6 of the analytic solution.")
-output <- tempfile(pattern = "psqn-mac-", tmpdir = getwd(), fileext = ".rds")
+output <- tempfile(pattern = "psqn-mac-", tmpdir = file.path(getwd(), "benchmark"), fileext = ".rds")
 saveRDS(object = list(summary = summary_table, shapes = shapes, builds = order,
                       runs = runs, revisions = refs, session = sessionInfo()), file = output)
 message("Saved ", output)
